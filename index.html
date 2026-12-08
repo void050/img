@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#16171b">
+  <title>ImageGen</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌅</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside id="sidebar" class="sidebar">
+    <div class="side-head">
+      <button id="newChatBtn" class="btn primary wide">＋ Новый чат</button>
+    </div>
+    <nav id="chatList" class="chat-list"></nav>
+    <div class="side-foot">
+      <div id="usage" class="usage"></div>
+      <button id="changeKeyBtn" class="btn wide">Сменить API ключ</button>
+    </div>
+  </aside>
+  <div id="overlay" class="overlay" hidden></div>
+
+  <main class="main">
+    <header class="topbar">
+      <button id="menuBtn" class="icon-btn menu-btn" aria-label="Меню">
+        <svg viewBox="0 0 24 24" width="24" height="24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <h1 id="chatTitle" class="chat-title">Новый чат</h1>
+    </header>
+
+    <section id="messages" class="messages"></section>
+
+    <footer class="composer">
+      <div id="attachments" class="attachments"></div>
+      <div id="settingsRow" class="settings-row" hidden>
+        <label>Формат
+          <select id="sAspect">
+            <option value="auto">авто</option>
+            <option value="1:1">1:1</option>
+            <option value="2:3">2:3</option>
+            <option value="3:2">3:2</option>
+            <option value="3:4">3:4</option>
+            <option value="4:3">4:3</option>
+            <option value="9:16">9:16</option>
+            <option value="16:9">16:9</option>
+          </select>
+        </label>
+        <label>Качество
+          <select id="sQuality">
+            <option value="auto">авто</option>
+            <option value="low">low</option>
+            <option value="medium">medium</option>
+            <option value="high">high</option>
+          </select>
+        </label>
+        <label>Кол-во
+          <select id="sN">
+            <option>1</option><option>2</option><option>3</option><option>4</option>
+          </select>
+        </label>
+      </div>
+      <div class="input-row">
+        <button id="attachBtn" class="icon-btn" aria-label="Прикрепить изображение">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        </button>
+        <button id="settingsBtn" class="icon-btn" aria-label="Параметры">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+        </button>
+        <textarea id="input" rows="1" placeholder="Опишите изображение…"></textarea>
+        <button id="sendBtn" class="send-btn" aria-label="Отправить">
+          <svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 12l16-8-6 16-2-7z" fill="currentColor"/></svg>
+        </button>
+        <input id="fileInput" type="file" accept="image/*" multiple hidden>
+      </div>
+    </footer>
+  </main>
+
+  <div id="viewer" class="viewer" hidden>
+    <img id="viewerImg" alt="">
+    <div class="viewer-bar">
+      <button id="vDownload" class="btn">Скачать</button>
+      <button id="vShare" class="btn" hidden>Поделиться</button>
+      <button id="vUse" class="btn">В запрос</button>
+      <button id="vClose" class="btn">Закрыть</button>
+    </div>
+  </div>
+
+  <div id="keyModal" class="modal" hidden>
+    <form id="keyForm" class="modal-card">
+      <h2>OpenRouter API ключ</h2>
+      <p>Ключ хранится только в этом браузере и отправляется только на openrouter.ai.
+        Получить ключ: <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">openrouter.ai/keys</a></p>
+      <input id="keyInput" type="password" placeholder="sk-or-v1-…" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div id="keyErr" class="err"></div>
+      <div class="row">
+        <button type="button" id="keyCancel" class="btn">Отмена</button>
+        <button type="submit" id="keySave" class="btn primary">Сохранить</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
